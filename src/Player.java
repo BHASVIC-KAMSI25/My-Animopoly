@@ -93,18 +93,26 @@ public class Player {
 
 
 
-    public void displayPlayerInfo() {
+    public String displayPlayerInfo() {
 
         System.out.println("Player: " + name);
         System.out.println("Piece: " + piece);
         System.out.println("Money: £" + money);
         System.out.println("Position: " + position);
         System.out.println("Animals Owned: " + ownedAnimals.size());
+
+        return "----------------";
     }
 
     public void move(int spaces) {
         position += spaces;
+        if (position >= 26) {
+            position -= 26;
+            addMoney(500);
+        }
     }
+
+
 
     public void displayAnimals() {
 
@@ -114,6 +122,7 @@ public class Player {
             System.out.println("- " + animal.getName());
         }
     }
+
 
     public boolean canAfford(int amount) {
         return money >= amount;

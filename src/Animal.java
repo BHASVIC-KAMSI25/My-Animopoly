@@ -92,7 +92,9 @@ public class Animal {
 
         owner.removeMoney(buyCost);
 
+
         level++;
+        System.out.println("Upgrading " + name + " to " + "level " + level);
 
         return true;
     }
@@ -115,6 +117,7 @@ public class Animal {
         visitor.removeMoney(cost);
 
         owner.addMoney(cost);
+        System.out.println(visitor.getName() + " is paying A Visit Cost of £ " + cost + " to " +  owner.getName());
     }
 
 
