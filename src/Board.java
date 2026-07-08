@@ -50,13 +50,27 @@ public class Board {
         spaces.add(new AnimalSpace("Buffalo", new Animal("Buck", "Buffalo", 780, 175)));
     }
 
-    public void displayBoard() {
+    public void displayBoard(ArrayList<Player> players) {
 
         for(int i = 0; i < spaces.size(); i++) {
 
-            System.out.println(i + " : " + spaces.get(i).getName());
+            String marker = "";
 
+            for(Player p : players) {
+
+                if(p.getPosition() == i) {
+                    marker += p.getToken();
+                }
+
+            }
+
+            System.out.print(
+                    "[" + spaces.get(i).getName()
+                            + " " + marker + "] "
+            );
         }
+
+        System.out.println();
     }
 
     public Space getSpace(int position) {

@@ -6,6 +6,7 @@ public class Animal {
     private String species;
 
     private int level;
+    private int price;
 
     private int buyCost;
     private int baseVisitCost;
@@ -22,6 +23,7 @@ public class Animal {
 
         this.buyCost = buyCost;
         this.baseVisitCost = baseVisitCost;
+        this.price = price;
 
         this.level = 1;
         this.owner = null;
@@ -48,6 +50,13 @@ public class Animal {
     public Player getOwner() {
         return owner;
     }
+    public int getPrice(){
+        return price;
+    }
+
+    public void removeOwner() {
+        owner = null;
+    }
 
 
 
@@ -73,6 +82,8 @@ public class Animal {
         owner = player;
 
         player.addAnimal(this);
+        System.out.println(player.getName() + " bought " + name + " the " + species + " for " + buyCost);
+        System.out.println(player.getName() + " now has £ " + player.getMoney());
 
         return true;
     }
@@ -87,14 +98,19 @@ public class Animal {
         }
 
         if (owner.getMoney() < buyCost) {
+            System.out.println("Not enough money to upgrade.");
             return false;
         }
 
         owner.removeMoney(buyCost);
 
-
         level++;
-        System.out.println("Upgrading " + name + " to " + "level " + level);
+
+        baseVisitCost += 50;
+        buyCost += 100;
+
+        System.out.println(name + " upgraded to level " + level);
+        System.out.println(owner.getName() + " now has £" + owner.getMoney());
 
         return true;
     }

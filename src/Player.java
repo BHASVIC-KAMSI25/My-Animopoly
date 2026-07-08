@@ -5,10 +5,12 @@ public class Player {
 
     private String name;
     private String piece;
+    private String token;
     private int money;
     private int position;
     private boolean missTurn;
     private boolean bankrupt;
+    private boolean eliminated;
 
     private ArrayList<Animal> ownedAnimals;
 
@@ -53,8 +55,24 @@ public class Player {
     public boolean isBankrupt() {
         return bankrupt;
     }
+    public boolean isEliminated() {
+        return eliminated;
+    }
+    public String getToken(){
+        return token;
+    }
 
-    public ArrayList<Animal> getOwnedAnimals() {
+
+
+    private ArrayList<Animal> animals = new ArrayList<>();
+
+
+    public void addAnimal(Animal animal) {
+        ownedAnimals.add(animal);
+    }
+
+
+    public ArrayList<Animal> getAnimals() {
         return ownedAnimals;
     }
 
@@ -67,6 +85,9 @@ public class Player {
 
     public void setMissTurn(boolean missTurn) {
         this.missTurn = missTurn;
+    }
+    public void setEliminated(boolean eliminated) {
+        this.eliminated = eliminated;
     }
 
 
@@ -85,10 +106,6 @@ public class Player {
 
 
 
-
-    public void addAnimal(Animal animal) {
-        ownedAnimals.add(animal);
-    }
 
 
 

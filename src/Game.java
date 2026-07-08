@@ -1,67 +1,188 @@
+import java.util.ArrayList;
 import java.util.Scanner;
+
 public class Game {
+
     private Board board;
     private Dice dice;
     private Deck deck;
-    private Player p1;
-    private Player p2;
+
+    private ArrayList<Player> players;
+
     private Scanner scanner;
+
+
     public Game() {
+
         board = new Board();
         dice = new Dice();
         deck = new Deck();
-        p1 = new Player("Kamsi", "*");
-        p2 = new Player("Alex", "#");
+
+        players = new ArrayList<>();
         scanner = new Scanner(System.in);
     }
+
+
     public void start() {
-        Player currentPlayer = p1;
-        while (true) {
-            takeTurn(currentPlayer);
-            if (currentPlayer == p1) {
-                currentPlayer = p2;
-            } else {
-                currentPlayer = p1;
+
+        setupPlayers();
+        board.displayBoard(players);
+
+        while (players.size() > 1) {
+
+            for (Player player : new ArrayList<>(players)) {
+
+                if (!player.isEliminated()) {
+                    takeTurn(player);
+                }
+
+                if (players.size() == 1) {
+                    break;
+                }
             }
         }
+
+        System.out.println(players.get(0).getName() + " wins!");
     }
+
+
+    private void setupPlayers() {
+
+        int amount;
+
+        while (true) {
+
+            System.out.print("Number of players (2-4): ");
+            amount = scanner.nextInt();
+            scanner.nextLine();
+
+            if (amount >= 2 && amount <= 4) {
+                break;
+            }
+        }
+
+
+        for (int i = 0; i < amount; i++) {
+
+            System.out.print("Player " + (i + 1) + " name: ");
+            String name = scanner.nextLine();
+
+            String token = "" + (char)('A' + i);
+
+            players.add(new Player(name, token));
+        }
+    }
+
+
     private void takeTurn(Player player) {
-        System.out.println("\n----------------");
-        System.out.println(player.getName() + "'s turn");
+
+        System.out.println("\n" + player.getName() + "'s turn");
+        player.displayPlayerInfo();
+        askUpgrade(player);
+
+
         if (player.getMissTurn()) {
-            System.out.println("Missed turn!");
+
+            System.out.println("Missed turn.");
             player.setMissTurn(false);
             return;
         }
-        System.out.println(player.displayPlayerInfo());
+
+
         int roll = dice.Diceroll();
+
+
         if (dice.isDouble()) {
-            System.out.println("You rolled a double!");
-            handleCardChoice(player);
+
+            System.out.println("Double rolled!");
+
+            System.out.print("Draw card? (Y/N): ");
+
+            String choice = scanner.nextLine();
+
+            if (choice.equalsIgnoreCase("Y")) {
+                deck.drawCard(player);
+            }
         }
-        // upgrade option here
 
 
         movePlayer(player, roll);
+    }
 
 
-    }
-    private void handleCardChoice(Player player) {
-        System.out.print("Draw a card? (Y/N): ");
-        String input = scanner.nextLine();
-        if (input.equalsIgnoreCase("Y")) {
-            deck.drawCard(player);
-        }
-    }
-    private void movePlayer(Player player, int steps) {
-        int newPos = player.getPosition() + steps;
-        if (newPos >= board.getSpaces().size()) {
-            newPos = newPos % board.getSpaces().size();
+    private void movePlayer(Player player, int amount) {
+
+        int newPosition = player.getPosition() + amount;
+
+
+        if (newPosition >= board.getSpaces().size()) {
+
+            newPosition = newPosition % board.getSpaces().size();
+
             player.addMoney(500);
+
             System.out.println("Passed START +£500");
         }
-        player.setPosition(newPos);
-        System.out.println("Moved to " + board.getSpace(newPos).getName());
-        board.getSpace(newPos).landOn(player);
+
+
+        player.setPosition(newPosition);
+
+
+        System.out.println(
+                player.getName() +
+                        " landed on " +
+                        board.getSpace(newPosition).getName()
+        );
+
+
+        board.getSpace(newPosition).landOn(player);
     }
+
+    private void askUpgrade(Player player) {
+
+        if (player.getAnimals().size() == 0) {
+            return;
+        }
+
+
+        System.out.print("Would you like to upgrade an animal? (Y/N): ");
+
+        String choice = scanner.nextLine();
+
+
+        if (!choice.equalsIgnoreCase("Y")) {
+            return;
+        }
+
+
+        System.out.println("\nYour animals:");
+
+        for (int i = 0; i < player.getAnimals().size(); i++) {
+
+            System.out.println(
+                    (i + 1) + ". " +
+                            player.getAnimals().get(i).getSpecies()
+            );
+        }
+
+
+        System.out.print("Choose animal number: ");
+
+        int number = scanner.nextInt();
+        scanner.nextLine();
+
+
+        if(number > 0 && number <= player.getAnimals().size()) {
+
+            Animal animal =
+                    player.getAnimals().get(number - 1);
+
+            if (animal.upgrade()) {
+                System.out.println(animal.getSpecies() + " upgraded successfully!");
+            } else {
+                System.out.println("Upgrade failed.");
+            }
+        }
+    }
+
 }

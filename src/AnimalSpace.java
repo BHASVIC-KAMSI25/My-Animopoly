@@ -1,3 +1,4 @@
+import java.util.Scanner;
 public class AnimalSpace extends Space {
 
     private Animal animal;
@@ -16,19 +17,39 @@ public class AnimalSpace extends Space {
 
         animal.displayInfo();
 
+
         if (animal.getOwner() == null) {
 
-            System.out.println("This animal has no owner.");
+            System.out.println("Would you like to buy this animal for £"
+                    + animal.getBuyCost() + "?");
 
-        } else if (animal.getOwner() == player) {
+            Scanner scanner = new Scanner(System.in);
 
-            System.out.println("You own this animal.");
+            String choice = scanner.nextLine();
 
-        } else {
+
+            if (choice.equalsIgnoreCase("Y")) {
+
+                if (animal.buy(player)) {
+                    System.out.println("Purchase successful.");
+                } else {
+                    System.out.println("You don't have enough money to buy this animal.");
+                }
+
+            }
+
+        }
+
+        else if(animal.getOwner() != player) {
 
             animal.payVisitCost(player);
 
-            System.out.println("You paid £" + animal.getVisitCost());
+        }
+
+        else {
+
+            System.out.println("You own this animal.");
+
         }
     }
 }
